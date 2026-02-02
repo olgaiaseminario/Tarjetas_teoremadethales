@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Teorema de Thales</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+    
+    .font-body {
+      font-family: 'Comic Neue', cursive;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 193, 7, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(255, 193, 7, 0.6); }
+    }
+    
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes confetti {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .animate-pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .animate-slide-in {
+      animation: slide-in 0.5s ease-out forwards;
+    }
+    
+    .animate-bounce-in {
+      animation: bounce-in 0.6s ease-out forwards;
+    }
+    
+    .confetti-piece {
+      animation: confetti 3s ease-out forwards;
+    }
+    
+    .greek-pattern {
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 10px,
+        rgba(255,193,7,0.1) 10px,
+        rgba(255,193,7,0.1) 20px
+      );
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+    }
+    
+    .progress-bar {
+      transition: width 0.5s ease-out;
+    }
+    
+    .option-btn {
+      transition: all 0.2s ease;
+    }
+    
+    .option-btn:hover:not(:disabled) {
+      transform: scale(1.02);
+    }
+    
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    
+    .correct-answer {
+      background: linear-gradient(135deg, #10b981, #059669) !important;
+      color: white !important;
+    }
+    
+    .wrong-answer {
+      background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+      color: white !important;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app" class="h-full overflow-auto" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);"><!-- Pantalla de Inicio -->
+   <div id="start-screen" class="min-h-full flex flex-col items-center justify-center p-6 relative">
+    <div class="absolute inset-0 greek-pattern opacity-30"></div>
+    <div class="relative z-10 text-center max-w-2xl mx-auto">
+     <div class="animate-float mb-8">
+      <div class="w-32 h-32 mx-auto bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center shadow-2xl"><span class="text-6xl">📐</span>
+      </div>
+     </div>
+     <h1 id="main-title" class="font-title text-5xl md:text-6xl font-bold text-amber-400 mb-4 drop-shadow-lg">El Teorema de Thales</h1>
+     <p id="welcome-text" class="text-xl text-cyan-200 mb-2">¡Bienvenido, joven artista!</p>
+     <p class="text-lg text-gray-300 mb-8">Descubre los secretos de la geometría griega y aprende a crear arte con proporciones perfectas</p>
+     <div class="flex flex-wrap justify-center gap-4 mb-8">
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4 text-center"><span class="text-3xl mb-2 block">🏛️</span> <span class="text-amber-300 text-sm">Historia</span>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4 text-center"><span class="text-3xl mb-2 block">📏</span> <span class="text-amber-300 text-sm">Teorema</span>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4 text-center"><span class="text-3xl mb-2 block">✂️</span> <span class="text-amber-300 text-sm">División</span>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4 text-center"><span class="text-3xl mb-2 block">🎨</span> <span class="text-amber-300 text-sm">Escalas</span>
+      </div>
+     </div><button onclick="startGame()" class="animate-pulse-glow bg-gradient-to-r from-amber-500 to-orange-500 text-white font-title font-bold text-xl px-10 py-4 rounded-full shadow-xl hover:from-amber-400 hover:to-orange-400 transition-all"> 🚀 ¡Comenzar Aventura! </button>
+    </div>
+   </div><!-- Pantalla de Módulos -->
+   <div id="modules-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-8">
+      <h2 class="font-title text-3xl text-amber-400 mb-2">Elige tu Misión</h2>
+      <p class="text-cyan-200">Completa cada módulo para convertirte en un maestro de Thales</p>
+     </div>
+     <div id="progress-container" class="bg-white/10 rounded-full h-6 mb-8 overflow-hidden">
+      <div id="progress-bar" class="progress-bar bg-gradient-to-r from-green-400 to-emerald-500 h-full rounded-full flex items-center justify-end pr-2" style="width: 0%"><span id="progress-text" class="text-xs font-bold text-white"></span>
+      </div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-6" id="modules-grid"><!-- Módulos se generan dinámicamente -->
+     </div>
+     <div class="text-center mt-8"><button onclick="showStartScreen()" class="text-cyan-300 hover:text-cyan-100 transition-colors"> ← Volver al inicio </button>
+     </div>
+    </div>
+   </div><!-- Pantalla de Lección -->
+   <div id="lesson-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-3xl mx-auto"><button onclick="showModules()" class="text-cyan-300 hover:text-cyan-100 mb-6 flex items-center gap-2"> <span>←</span> Volver a módulos </button>
+     <div id="lesson-content" class="bg-white/10 backdrop-blur rounded-2xl p-6 md:p-8"><!-- Contenido de lección se genera dinámicamente -->
+     </div>
+    </div>
+   </div><!-- Pantalla de Quiz -->
+   <div id="quiz-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-2xl mx-auto">
+     <div class="flex justify-between items-center mb-6"><button onclick="showModules()" class="text-cyan-300 hover:text-cyan-100 flex items-center gap-2"> <span>←</span> Salir </button>
+      <div class="bg-white/10 rounded-full px-4 py-2"><span class="text-amber-400 font-bold" id="quiz-progress">1/5</span>
+      </div>
+     </div>
+     <div id="quiz-content" class="bg-white/10 backdrop-blur rounded-2xl p-6 md:p-8"><!-- Quiz se genera dinámicamente -->
+     </div>
+    </div>
+   </div><!-- Pantalla de Resultados -->
+   <div id="results-screen" class="min-h-full flex flex-col items-center justify-center p-6 hidden">
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+    <div class="relative z-10 text-center max-w-md mx-auto animate-bounce-in">
+     <div id="results-icon" class="text-8xl mb-6"></div>
+     <h2 id="results-title" class="font-title text-4xl text-amber-400 mb-4"></h2>
+     <p id="results-message" class="text-xl text-cyan-200 mb-4"></p>
+     <div id="results-score" class="text-3xl font-bold text-white mb-8"></div>
+     <div class="flex flex-col gap-4"><button onclick="retryQuiz()" class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold px-8 py-3 rounded-full hover:opacity-90 transition-opacity"> 🔄 Intentar de nuevo </button> <button onclick="showModules()" class="bg-white/20 text-white font-bold px-8 py-3 rounded-full hover:bg-white/30 transition-colors"> 📚 Volver a módulos </button>
+     </div>
+    </div>
+   </div><!-- Pantalla de Práctica Interactiva -->
+   <div id="practice-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-4xl mx-auto"><button onclick="showModules()" class="text-cyan-300 hover:text-cyan-100 mb-6 flex items-center gap-2"> <span>←</span> Volver a módulos </button>
+     <div id="practice-content" class="bg-white/10 backdrop-blur rounded-2xl p-6 md:p-8"><!-- Contenido de práctica se genera dinámicamente -->
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Configuración por defecto
+    const defaultConfig = {
+      game_title: "El Teorema de Thales",
+      welcome_message: "¡Bienvenido, joven artista!"
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // Estado del juego
+    let gameState = {
+      currentModule: null,
+      currentQuestion: 0,
+      score: 0,
+      completedModules: [],
+      totalQuestions: 0
+    };
+    
+    // Datos de los módulos
+    const modules = [
+      {
+        id: 1,
+        title: "¿Quién fue Thales?",
+        icon: "🏛️",
+        color: "from-purple-500 to-indigo-600",
+        description: "Conoce al primer matemático de la historia",
+        lesson: {
+          title: "Thales de Mileto: El Padre de la Geometría",
+          content: `
+            <div class="space-y-6">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-20 h-20 bg-gradient-to-br from-purple-400 to-indigo-500 rounded-full flex items-center justify-center text-4xl shadow-lg">
+                  🧙‍♂️
+                </div>
+                <div>
+                  <h3 class="font-title text-2xl text-amber-400">Thales de Mileto</h3>
+                  <p class="text-cyan-200">624 - 546 a.C.</p>
+                </div>
+              </div>
+              
+              <div class="bg-white/5 rounded-xl p-4 border-l-4 border-amber-400">
+                <p class="text-gray-200 text-lg">
+                  <strong class="text-amber-300">Thales de Mileto</strong> fue un filósofo y matemático griego, considerado 
+                  <strong class="text-cyan-300">el primer científico de la historia</strong>. Vivió en la antigua Grecia 
+                  hace más de 2.500 años.
+                </p>
+              </div>
+              
+              <h4 class="font-title text-xl text-amber-300 mt-6">🌟 Sus Logros Más Importantes:</h4>
+              
+              <div class="grid gap-4">
+                <div class="bg-white/5 rounded-lg p-4 flex items-start gap-3">
+                  <span class="text-2xl">🔺</span>
+                  <p class="text-gray-200">Fue el primero en <strong class="text-cyan-300">demostrar teoremas geométricos</strong> usando la lógica</p>
+                </div>
+                <div class="bg-white/5 rounded-lg p-4 flex items-start gap-3">
+                  <span class="text-2xl">🏔️</span>
+                  <p class="text-gray-200">Calculó la <strong class="text-cyan-300">altura de las pirámides de Egipto</strong> usando sombras</p>
+                </div>
+                <div class="bg-white/5 rounded-lg p-4 flex items-start gap-3">
+                  <span class="text-2xl">🌑</span>
+                  <p class="text-gray-200">Predijo un <strong class="text-cyan-300">eclipse solar</strong> en el año 585 a.C.</p>
+                </div>
+                <div class="bg-white/5 rounded-lg p-4 flex items-start gap-3">
+                  <span class="text-2xl">💧</span>
+                  <p class="text-gray-200">Propuso que el <strong class="text-cyan-300">agua era el origen de todo</strong></p>
+                </div>
+              </div>
+              
+              <div class="bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-xl p-5 mt-6">
+                <h4 class="font-title text-lg text-amber-300 mb-2">💡 ¿Sabías que...?</h4>
+                <p class="text-gray-200">
+                  Thales calculó la altura de la Gran Pirámide de Giza midiendo su sombra cuando la sombra 
+                  de una persona medía lo mismo que su altura. ¡Usó el teorema que lleva su nombre!
+                </p>
+              </div>
+            </div>
+          `
+        },
+        quiz: [
+          {
+            question: "¿En qué época vivió Thales de Mileto?",
+            options: ["Hace 100 años", "Hace 500 años", "Hace más de 2.500 años", "Hace 1.000 años"],
+            correct: 2,
+            explanation: "Thales vivió entre el 624 y 546 a.C., ¡hace más de 2.500 años!"
+          },
+          {
+            question: "¿Qué monumento calculó Thales usando su teorema?",
+            options: ["El Coliseo de Roma", "Las Pirámides de Egipto", "El Partenón", "La Torre de Pisa"],
+            correct: 1,
+            explanation: "Thales calculó la altura de las pirámides de Egipto usando las sombras"
+          },
+          {
+            question: "¿Por qué es famoso Thales en matemáticas?",
+            options: ["Inventó los números", "Fue el primero en demostrar teoremas", "Creó la calculadora", "Descubrió el cero"],
+            correct: 1,
+            explanation: "Thales fue pionero en usar la lógica para demostrar teoremas geométricos"
+          },
+          {
+            question: "¿Qué fenómeno astronómico predijo Thales?",
+            options: ["Un terremoto", "Un eclipse solar", "La lluvia", "Una tormenta"],
+            correct: 1,
+            explanation: "Thales predijo un eclipse solar en el año 585 a.C."
+          },
+          {
+            question: "¿De dónde era Thales?",
+            options: ["Roma", "Egipto", "Mileto (Grecia)", "España"],
+            correct: 2,
+            explanation: "Thales nació en Mileto, una antigua ciudad griega"
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "El Teorema de Thales",
+        icon: "📐",
+        color: "from-amber-500 to-orange-600",
+        description: "Aprende qué dice el famoso teorema",
+        lesson: {
+          title: "¿Qué es el Teorema de Thales?",
+          content: `
+            <div class="space-y-6">
+              <div class="bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-xl p-5 border-l-4 border-amber-400">
+                <h3 class="font-title text-xl text-amber-300 mb-3">📐 El Teorema de Thales dice:</h3>
+                <p class="text-white text-lg italic">
+                  "Si varias rectas paralelas cortan a dos rectas secantes, los segmentos que determinan 
+                  en una de ellas son proporcionales a los segmentos correspondientes de la otra."
+                </p>
+              </div>
+              
+              <div class="bg-white/5 rounded-xl p-5">
+                <h4 class="font-title text-lg text-cyan-300 mb-4">🎯 En palabras más simples:</h4>
+                <p class="text-gray-200 text-lg">
+                  Cuando líneas paralelas atraviesan dos líneas que se cruzan, crean segmentos que 
+                  <strong class="text-amber-300">guardan la misma proporción</strong>.
+                </p>
+              </div>
+              
+              <div class="flex justify-center my-8">
+                <svg viewBox="0 0 300 200" class="w-full max-w-md">
+                  <!-- Rectas secantes -->
+                  <line x1="50" y1="180" x2="250" y2="20" stroke="#fbbf24" stroke-width="3"/>
+                  <line x1="50" y1="180" x2="280" y2="100" stroke="#fbbf24" stroke-width="3"/>
+                  
+                  <!-- Rectas paralelas -->
+                  <line x1="80" y1="30" x2="80" y2="200" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,5"/>
+                  <line x1="140" y1="30" x2="140" y2="200" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,5"/>
+                  <line x1="200" y1="30" x2="200" y2="200" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,5"/>
+                  
+                  <!-- Puntos de intersección -->
+                  <circle cx="50" cy="180" r="6" fill="#ef4444"/>
+                  <circle cx="110" cy="138" r="5" fill="#22d3ee"/>
+                  <circle cx="160" cy="104" r="5" fill="#22d3ee"/>
+                  <circle cx="210" cy="70" r="5" fill="#22d3ee"/>
+                  
+                  <circle cx="100" cy="160" r="5" fill="#22d3ee"/>
+                  <circle cx="150" cy="140" r="5" fill="#22d3ee"/>
+                  <circle cx="200" cy="120" r="5" fill="#22d3ee"/>
+                  
+                  <!-- Etiquetas -->
+                  <text x="40" y="195" fill="#ef4444" font-size="14" font-weight="bold">O</text>
+                  <text x="70" y="20" fill="#22d3ee" font-size="12">Paralelas</text>
+                </svg>
+              </div>
+              
+              <div class="bg-white/5 rounded-xl p-5">
+                <h4 class="font-title text-lg text-amber-300 mb-3">📊 La Fórmula Mágica:</h4>
+                <div class="text-center py-4">
+                  <span class="text-3xl text-white bg-white/10 px-6 py-3 rounded-lg inline-block">
+                    <span class="text-amber-400">a</span> / <span class="text-cyan-400">a'</span> = 
+                    <span class="text-amber-400">b</span> / <span class="text-cyan-400">b'</span> = 
+                    <span class="text-amber-400">c</span> / <span class="text-cyan-400">c'</span>
+                  </span>
+                </div>
+                <p class="text-gray-300 text-center mt-4">
+                  Los segmentos de arriba guardan la misma proporción que los de abajo
+                </p>
+              </div>
+              
+              <div class="grid md:grid-cols-2 gap-4 mt-6">
+                <div class="bg-green-500/20 rounded-lg p-4 border border-green-500/30">
+                  <h5 class="text-green-400 font-bold mb-2">✅ Necesitas:</h5>
+                  <ul class="text-gray-200 space-y-1 text-sm">
+                    <li>• Líneas paralelas</li>
+                    <li>• Dos rectas que se corten</li>
+                    <li>• Un punto de origen común</li>
+                  </ul>
+                </div>
+                <div class="bg-purple-500/20 rounded-lg p-4 border border-purple-500/30">
+                  <h5 class="text-purple-400 font-bold mb-2">🎨 Obtienes:</h5>
+                  <ul class="text-gray-200 space-y-1 text-sm">
+                    <li>• Segmentos proporcionales</li>
+                    <li>• Figuras semejantes</li>
+                    <li>• Divisiones exactas</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        quiz: [
+          {
+            question: "¿Qué tipo de rectas necesitamos para aplicar el Teorema de Thales?",
+            options: ["Rectas perpendiculares", "Rectas paralelas", "Rectas curvas", "Solo una recta"],
+            correct: 1,
+            explanation: "El teorema funciona con rectas paralelas que cortan a rectas secantes"
+          },
+          {
+            question: "¿Qué significa que dos segmentos sean proporcionales?",
+            options: ["Que miden lo mismo", "Que guardan la misma relación", "Que son perpendiculares", "Que son paralelos"],
+            correct: 1,
+            explanation: "Ser proporcionales significa que mantienen la misma relación entre sus medidas"
+          },
+          {
+            question: "Si a/a' = 2, ¿qué significa?",
+            options: ["a es el doble de a'", "a' es el doble de a", "Son iguales", "No tienen relación"],
+            correct: 0,
+            explanation: "Si a/a' = 2, significa que el segmento a es el doble que el segmento a'"
+          },
+          {
+            question: "¿Qué ocurre cuando las paralelas cortan a las secantes?",
+            options: ["No pasa nada", "Crean segmentos proporcionales", "Se vuelven curvas", "Desaparecen"],
+            correct: 1,
+            explanation: "Las paralelas crean segmentos proporcionales en las rectas secantes"
+          },
+          {
+            question: "¿Cuántas rectas secantes mínimo necesitamos?",
+            options: ["Una", "Dos", "Tres", "Cuatro"],
+            correct: 1,
+            explanation: "Necesitamos al menos dos rectas secantes que se corten en un punto"
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Dividir Segmentos",
+        icon: "✂️",
+        color: "from-green-500 to-emerald-600",
+        description: "Divide segmentos en partes iguales",
+        lesson: {
+          title: "Cómo Dividir un Segmento en Partes Iguales",
+          content: `
+            <div class="space-y-6">
+              <div class="bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-xl p-5 border-l-4 border-green-400">
+                <h3 class="font-title text-xl text-green-300 mb-3">✂️ ¿Para qué sirve?</h3>
+                <p class="text-gray-200 text-lg">
+                  Imagina que tienes que dividir una línea en <strong class="text-amber-300">5 partes exactamente iguales</strong> 
+                  sin usar calculadora. ¡El Teorema de Thales lo hace posible!
+                </p>
+              </div>
+              
+              <h4 class="font-title text-xl text-amber-300">📝 Pasos para dividir un segmento AB en partes iguales:</h4>
+              
+              <div class="space-y-4">
+                <div class="bg-white/5 rounded-lg p-4 flex items-start gap-4 animate-slide-in" style="animation-delay: 0.1s">
+                  <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center font-bold text-white shrink-0">1</div>
+                  <div>
+                    <h5 class="text-cyan-300 font-bold">Dibuja el segmento AB</h5>
+                    <p class="text-gray-300">Este es el segmento que quieres dividir</p>
+                  </div>
+                </div>
+                
+                <div class="bg-white/5 rounded-lg p-4 flex items-start gap-4 animate-slide-in" style="animation-delay: 0.2s">
+                  <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center font-bold text-white shrink-0">2</div>
+                  <div>
+                    <h5 class="text-cyan-300 font-bold">Traza una semirrecta desde A</h5>
+                    <p class="text-gray-300">Con cualquier ángulo que no sea 0° ni 180°</p>
+                  </div>
+                </div>
+                
+                <div class="bg-white/5 rounded-lg p-4 flex items-start gap-4 animate-slide-in" style="animation-delay: 0.3s">
+                  <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center font-bold text-white shrink-0">3</div>
+                  <div>
+                    <h5 class="text-cyan-300 font-bold">Marca puntos equidistantes</h5>
+                    <p class="text-gray-300">Marca tantos puntos como partes quieras (ej: 5 puntos para 5 partes)</p>
+                  </div>
+                </div>
+                
+                <div class="bg-white/5 rounded-lg p-4 flex items-start gap-4 animate-slide-in" style="animation-delay: 0.4s">
+                  <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center font-bold text-white shrink-0">4</div>
+                  <div>
+                    <h5 class="text-cyan-300 font-bold">Une el último punto con B</h5>
+                    <p class="text-gray-300">Traza una línea desde el último punto hasta B</p>
+                  </div>
+                </div>
+                
+                <div class="bg-white/5 rounded-lg p-4 flex items-start gap-4 animate-slide-in" style="animation-delay: 0.5s">
+                  <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center font-bold text-white shrink-0">5</div>
+                  <div>
+                    <h5 class="text-cyan-300 font-bold">Traza paralelas</h5>
+                    <p class="text-gray-300">Desde cada punto, traza líneas paralelas a la anterior</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex justify-center my-6">
+                <svg viewBox="0 0 300 180" class="w-full max-w-md">
+                  <!-- Segmento AB -->
+                  <line x1="40" y1="140" x2="260" y2="140" stroke="#fbbf24" stroke-width="4"/>
+                  <text x="30" y="155" fill="#fbbf24" font-size="16" font-weight="bold">A</text>
+                  <text x="260" y="155" fill="#fbbf24" font-size="16" font-weight="bold">B</text>
+                  
+                  <!-- Semirrecta auxiliar -->
+                  <line x1="40" y1="140" x2="220" y2="30" stroke="#22d3ee" stroke-width="2"/>
+                  
+                  <!-- Puntos equidistantes -->
+                  <circle cx="76" cy="118" r="4" fill="#10b981"/>
+                  <circle cx="112" cy="96" r="4" fill="#10b981"/>
+                  <circle cx="148" cy="74" r="4" fill="#10b981"/>
+                  <circle cx="184" cy="52" r="4" fill="#10b981"/>
+                  <circle cx="220" cy="30" r="4" fill="#10b981"/>
+                  
+                  <!-- Líneas paralelas -->
+                  <line x1="220" y1="30" x2="260" y2="140" stroke="#ef4444" stroke-width="2"/>
+                  <line x1="184" y1="52" x2="216" y2="140" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4"/>
+                  <line x1="148" y1="74" x2="172" y2="140" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4"/>
+                  <line x1="112" y1="96" x2="128" y2="140" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4"/>
+                  <line x1="76" y1="118" x2="84" y2="140" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4"/>
+                  
+                  <!-- Puntos de división en AB -->
+                  <circle cx="84" cy="140" r="5" fill="#fbbf24"/>
+                  <circle cx="128" cy="140" r="5" fill="#fbbf24"/>
+                  <circle cx="172" cy="140" r="5" fill="#fbbf24"/>
+                  <circle cx="216" cy="140" r="5" fill="#fbbf24"/>
+                  
+                  <!-- Etiquetas -->
+                  <text x="100" y="25" fill="#22d3ee" font-size="11">Semirrecta auxiliar</text>
+                  <text x="230" y="85" fill="#ef4444" font-size="11">Paralelas</text>
+                </svg>
+              </div>
+              
+              <div class="bg-amber-500/20 rounded-xl p-5 border border-amber-500/30">
+                <h4 class="font-title text-lg text-amber-300 mb-2">🎨 Aplicaciones en Arte:</h4>
+                <ul class="text-gray-200 space-y-2">
+                  <li>• <strong class="text-cyan-300">Composición:</strong> Dividir el lienzo en secciones áureas</li>
+                  <li>• <strong class="text-cyan-300">Patrones:</strong> Crear diseños con espaciado perfecto</li>
+                  <li>• <strong class="text-cyan-300">Tipografía:</strong> Distribuir letras uniformemente</li>
+                </ul>
+              </div>
+            </div>
+          `
+        },
+        quiz: [
+          {
+            question: "¿Qué necesitas trazar primero desde el punto A?",
+            options: ["Una circunferencia", "Una semirrecta auxiliar", "Un cuadrado", "Nada"],
+            correct: 1,
+            explanation: "El primer paso es trazar una semirrecta desde A con cualquier ángulo"
+          },
+          {
+            question: "Si quieres dividir un segmento en 7 partes, ¿cuántos puntos marcas en la semirrecta?",
+            options: ["6 puntos", "7 puntos", "8 puntos", "5 puntos"],
+            correct: 1,
+            explanation: "Debes marcar tantos puntos como partes quieras: 7 puntos para 7 partes"
+          },
+          {
+            question: "¿Cómo deben ser las líneas que trazas desde los puntos auxiliares?",
+            options: ["Perpendiculares", "Paralelas entre sí", "Curvas", "Diferentes cada una"],
+            correct: 1,
+            explanation: "Las líneas deben ser paralelas entre sí para que el teorema funcione"
+          },
+          {
+            question: "¿Para qué sirve dividir segmentos en partes iguales en arte?",
+            options: ["Para nada", "Para crear composiciones equilibradas", "Solo para matemáticas", "Para confundir"],
+            correct: 1,
+            explanation: "Es útil para crear composiciones, patrones y diseños con espaciado perfecto"
+          },
+          {
+            question: "¿Qué punto unes con B para empezar a trazar las paralelas?",
+            options: ["El primero", "El del medio", "El último", "Ninguno"],
+            correct: 2,
+            explanation: "Se une el último punto de la semirrecta auxiliar con el punto B"
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Figuras Semejantes",
+        icon: "🔷",
+        color: "from-blue-500 to-indigo-600",
+        description: "Crea figuras con las mismas proporciones",
+        lesson: {
+          title: "Figuras Semejantes: Misma Forma, Diferente Tamaño",
+          content: `
+            <div class="space-y-6">
+              <div class="bg-gradient-to-r from-blue-500/20 to-indigo-500/20 rounded-xl p-5 border-l-4 border-blue-400">
+                <h3 class="font-title text-xl text-blue-300 mb-3">🔷 ¿Qué son las figuras semejantes?</h3>
+                <p class="text-gray-200 text-lg">
+                  Dos figuras son <strong class="text-amber-300">semejantes</strong> cuando tienen 
+                  <strong class="text-cyan-300">la misma forma pero diferente tamaño</strong>. 
+                  Sus ángulos son iguales y sus lados son proporcionales.
+                </p>
+              </div>
+              
+              <div class="flex justify-center my-6">
+                <svg viewBox="0 0 300 150" class="w-full max-w-md">
+                  <!-- Triángulo pequeño -->
+                  <polygon points="50,120 100,120 75,70" fill="none" stroke="#22d3ee" stroke-width="3"/>
+                  <text x="65" y="140" fill="#22d3ee" font-size="12">Original</text>
+                  
+                  <!-- Triángulo grande (semejante) -->
+                  <polygon points="150,120 260,120 205,20" fill="none" stroke="#fbbf24" stroke-width="3"/>
+                  <text x="185" y="140" fill="#fbbf24" font-size="12">Semejante (x2)</text>
+                  
+                  <!-- Líneas de proporción -->
+                  <path d="M100,95 Q125,95 150,70" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,4"/>
+                </svg>
+              </div>
+              
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-white/5 rounded-xl p-5">
+                  <h4 class="font-title text-lg text-green-400 mb-3">✅ Condiciones para ser semejantes:</h4>
+                  <ul class="space-y-3 text-gray-200">
+                    <li class="flex items-center gap-2">
+                      <span class="text-xl">📐</span>
+                      <span><strong class="text-cyan-300">Ángulos iguales</strong></span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <span class="text-xl">📏</span>
+                      <span><strong class="text-cyan-300">Lados proporcionales</strong></span>
+                    </li>
+                  </ul>
+                </div>
+                
+                <div class="bg-white/5 rounded-xl p-5">
+                  <h4 class="font-title text-lg text-amber-400 mb-3">📊 Razón de semejanza:</h4>
+                  <div class="text-center py-3">
+                    <span class="text-2xl text-white bg-white/10 px-4 py-2 rounded-lg inline-block">
+                      k = lado mayor / lado menor
+                    </span>
+                  </div>
+                  <p class="text-gray-300 text-sm mt-2 text-center">Si k=2, la figura es el doble de grande</p>
+                </div>
+              </div>
+              
+              <h4 class="font-title text-xl text-amber-300 mt-6">🎨 Cómo crear figuras semejantes con Thales:</h4>
+              
+              <div class="bg-white/5 rounded-xl p-5">
+                <ol class="space-y-4 text-gray-200">
+                  <li class="flex items-start gap-3">
+                    <span class="bg-blue-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold shrink-0">1</span>
+                    <span>Dibuja la figura original y elige un <strong class="text-cyan-300">punto de fuga</strong> (vértice común)</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="bg-blue-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold shrink-0">2</span>
+                    <span>Traza <strong class="text-cyan-300">líneas desde el punto de fuga</strong> a través de cada vértice</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="bg-blue-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold shrink-0">3</span>
+                    <span>Usa el teorema para marcar puntos a la <strong class="text-cyan-300">distancia proporcional</strong> deseada</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="bg-blue-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold shrink-0">4</span>
+                    <span>Une los nuevos puntos para obtener la <strong class="text-amber-300">figura semejante</strong></span>
+                  </li>
+                </ol>
+              </div>
+              
+              <div class="bg-purple-500/20 rounded-xl p-5 border border-purple-500/30 mt-4">
+                <h4 class="font-title text-lg text-purple-300 mb-2">🖼️ Ejemplos en el arte:</h4>
+                <ul class="text-gray-200 space-y-2">
+                  <li>• <strong class="text-cyan-300">Logotipos:</strong> El mismo logo en diferentes tamaños</li>
+                  <li>• <strong class="text-cyan-300">Fotografía:</strong> Ampliar fotos sin deformar</li>
+                  <li>• <strong class="text-cyan-300">Arquitectura:</strong> Maquetas de edificios</li>
+                  <li>• <strong class="text-cyan-300">Animación:</strong> Personajes en diferentes planos</li>
+                </ul>
+              </div>
+            </div>
+          `
+        },
+        quiz: [
+          {
+            question: "¿Qué tienen igual dos figuras semejantes?",
+            options: ["Solo el tamaño", "La forma y los ángulos", "Solo el color", "Nada"],
+            correct: 1,
+            explanation: "Las figuras semejantes tienen la misma forma y ángulos iguales"
+          },
+          {
+            question: "Si la razón de semejanza es k=3, ¿qué significa?",
+            options: ["La figura tiene 3 lados", "La figura es 3 veces más grande", "La figura tiene 3 ángulos", "La figura es igual"],
+            correct: 1,
+            explanation: "k=3 significa que la nueva figura es 3 veces más grande que la original"
+          },
+          {
+            question: "¿Qué deben mantener los lados de figuras semejantes?",
+            options: ["La misma longitud", "Proporcionalidad", "Diferente orientación", "Colores iguales"],
+            correct: 1,
+            explanation: "Los lados de figuras semejantes deben ser proporcionales entre sí"
+          },
+          {
+            question: "¿Dónde usamos figuras semejantes en diseño?",
+            options: ["En ningún sitio", "En logotipos de diferentes tamaños", "Solo en matemáticas", "Solo en música"],
+            correct: 1,
+            explanation: "Los logotipos usan figuras semejantes para mantener la forma en todos los tamaños"
+          },
+          {
+            question: "¿Qué punto necesitamos para crear figuras semejantes?",
+            options: ["Punto de encuentro", "Punto de fuga o vértice común", "Punto final", "Ningún punto"],
+            correct: 1,
+            explanation: "Necesitamos un punto de fuga desde donde trazar las líneas de proporción"
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Dibujos a Escala",
+        icon: "🗺️",
+        color: "from-pink-500 to-rose-600",
+        description: "Aprende a ampliar y reducir dibujos",
+        lesson: {
+          title: "El Arte de los Dibujos a Escala",
+          content: `
+            <div class="space-y-6">
+              <div class="bg-gradient-to-r from-pink-500/20 to-rose-500/20 rounded-xl p-5 border-l-4 border-pink-400">
+                <h3 class="font-title text-xl text-pink-300 mb-3">🗺️ ¿Qué es una escala?</h3>
+                <p class="text-gray-200 text-lg">
+                  La <strong class="text-amber-300">escala</strong> es la relación entre las medidas de un dibujo 
+                  y las medidas reales. Nos permite representar objetos grandes en espacios pequeños 
+                  (o ampliar objetos pequeños).
+                </p>
+              </div>
+              
+              <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white/5 rounded-xl p-4 text-center">
+                  <div class="text-4xl mb-2">🔍</div>
+                  <h4 class="text-cyan-300 font-bold">Escala de Ampliación</h4>
+                  <p class="text-gray-300 text-sm">El dibujo es MAYOR que el real</p>
+                  <div class="text-amber-400 font-bold mt-2">2:1, 5:1, 10:1</div>
+                </div>
+                <div class="bg-white/5 rounded-xl p-4 text-center">
+                  <div class="text-4xl mb-2">📏</div>
+                  <h4 class="text-cyan-300 font-bold">Escala Natural</h4>
+                  <p class="text-gray-300 text-sm">El dibujo es IGUAL que el real</p>
+                  <div class="text-amber-400 font-bold mt-2">1:1</div>
+                </div>
+                <div class="bg-white/5 rounded-xl p-4 text-center">
+                  <div class="text-4xl mb-2">🔎</div>
+                  <h4 class="text-cyan-300 font-bold">Escala de Reducción</h4>
+                  <p class="text-gray-300 text-sm">El dibujo es MENOR que el real</p>
+                  <div class="text-amber-400 font-bold mt-2">1:2, 1:50, 1:100</div>
+                </div>
+              </div>
+              
+              <div class="bg-white/5 rounded-xl p-5">
+                <h4 class="font-title text-lg text-amber-300 mb-4">📐 Cómo leer una escala:</h4>
+                <div class="text-center py-4">
+                  <div class="text-3xl text-white bg-white/10 px-6 py-3 rounded-lg inline-block">
+                    <span class="text-pink-400">Escala</span> = 
+                    <span class="text-cyan-400">Dibujo</span> : <span class="text-amber-400">Real</span>
+                  </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4 mt-4">
+                  <div class="bg-green-500/10 rounded-lg p-3">
+                    <p class="text-green-300 font-bold">Ejemplo: Escala 1:50</p>
+                    <p class="text-gray-300 text-sm">1 cm en el dibujo = 50 cm en la realidad</p>
+                  </div>
+                  <div class="bg-blue-500/10 rounded-lg p-3">
+                    <p class="text-blue-300 font-bold">Ejemplo: Escala 2:1</p>
+                    <p class="text-gray-300 text-sm">2 cm en el dibujo = 1 cm en la realidad</p>
+                  </div>
+                </div>
+              </div>
+              
+              <h4 class="font-title text-xl text-amber-300">🎨 Usar Thales para dibujar a escala:</h4>
+              
+              <div class="bg-white/5 rounded-xl p-5">
+                <div class="flex justify-center mb-4">
+                  <svg viewBox="0 0 300 120" class="w-full max-w-md">
+                    <!-- Casa original -->
+                    <rect x="20" y="50" width="60" height="50" fill="none" stroke="#22d3ee" stroke-width="2"/>
+                    <polygon points="20,50 50,20 80,50" fill="none" stroke="#22d3ee" stroke-width="2"/>
+                    <rect x="40" y="70" width="15" height="30" fill="none" stroke="#22d3ee" stroke-width="2"/>
+                    <text x="30" y="115" fill="#22d3ee" font-size="10">Original</text>
+                    
+                    <!-- Flecha -->
+                    <path d="M100,60 L130,60" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow)"/>
+                    <text x="105" y="50" fill="#fbbf24" font-size="10">x1.5</text>
+                    
+                    <!-- Casa escalada -->
+                    <rect x="150" y="35" width="90" height="75" fill="none" stroke="#10b981" stroke-width="2"/>
+                    <polygon points="150,35 195,0 240,35" fill="none" stroke="#10b981" stroke-width="2"/>
+                    <rect x="175" y="65" width="22" height="45" fill="none" stroke="#10b981" stroke-width="2"/>
+                    <text x="165" y="125" fill="#10b981" font-size="10">Escala 1.5:1</text>
+                    
+                    <defs>
+                      <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/>
+                      </marker>
+                    </defs>
+                  </svg>
+                </div>
+                
+                <ol class="space-y-3 text-gray-200">
+                  <li class="flex items-start gap-2">
+                    <span class="text-pink-400 font-bold">1.</span>
+                    <span>Elige la <strong class="text-cyan-300">escala deseada</strong> (ej: 1:2 para reducir a la mitad)</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-pink-400 font-bold">2.</span>
+                    <span>Usa <strong class="text-cyan-300">Thales</strong> para dividir cada medida según la escala</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-pink-400 font-bold">3.</span>
+                    <span>Dibuja la nueva figura con las <strong class="text-amber-300">medidas escaladas</strong></span>
+                  </li>
+                </ol>
+              </div>
+              
+              <div class="bg-amber-500/20 rounded-xl p-5 border border-amber-500/30">
+                <h4 class="font-title text-lg text-amber-300 mb-3">🌍 ¿Dónde usamos escalas?</h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  <div class="text-center">
+                    <span class="text-3xl block mb-1">🗺️</span>
+                    <span class="text-gray-300 text-sm">Mapas</span>
+                  </div>
+                  <div class="text-center">
+                    <span class="text-3xl block mb-1">🏠</span>
+                    <span class="text-gray-300 text-sm">Planos</span>
+                  </div>
+                  <div class="text-center">
+                    <span class="text-3xl block mb-1">🎮</span>
+                    <span class="text-gray-300 text-sm">Maquetas</span>
+                  </div>
+                  <div class="text-center">
+                    <span class="text-3xl block mb-1">🔬</span>
+                    <span class="text-gray-300 text-sm">Ciencia</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        quiz: [
+          {
+            question: "¿Qué significa una escala 1:100?",
+            options: ["El dibujo es 100 veces más grande", "1 cm en el dibujo = 100 cm reales", "Son iguales", "El dibujo tiene 100 cm"],
+            correct: 1,
+            explanation: "Escala 1:100 significa que 1 cm del dibujo representa 100 cm de la realidad"
+          },
+          {
+            question: "¿Qué tipo de escala es 2:1?",
+            options: ["De reducción", "Natural", "De ampliación", "No existe"],
+            correct: 2,
+            explanation: "2:1 es una escala de ampliación: el dibujo es el doble que lo real"
+          },
+          {
+            question: "¿Para qué usamos las escalas de reducción?",
+            options: ["Para objetos pequeños", "Para representar cosas grandes en papel", "Para ampliar", "Para colorear"],
+            correct: 1,
+            explanation: "Las escalas de reducción nos permiten dibujar cosas grandes (como edificios) en papel"
+          },
+          {
+            question: "En un plano a escala 1:50, si una habitación mide 2 cm, ¿cuánto mide en realidad?",
+            options: ["2 cm", "50 cm", "100 cm", "25 cm"],
+            correct: 2,
+            explanation: "2 cm × 50 = 100 cm = 1 metro en la realidad"
+          },
+          {
+            question: "¿Cómo ayuda el Teorema de Thales a dibujar a escala?",
+            options: ["No ayuda", "Permite dividir medidas proporcionalmente", "Solo sirve para colorear", "Hace los dibujos más bonitos"],
+            correct: 1,
+            explanation: "Thales nos permite crear medidas proporcionales exactas para las escalas"
+          }
+        ]
+      }
+    ];
+    
+    // Funciones de navegación
+    function hideAllScreens() {
+      document.querySelectorAll('#app > div').forEach(screen => {
+        screen.classList.add('hidden');
+      });
+    }
+    
+    function showStartScreen() {
+      hideAllScreens();
+      document.getElementById('start-screen').classList.remove('hidden');
+    }
+    
+    function startGame() {
+      showModules();
+    }
+    
+    function showModules() {
+      hideAllScreens();
+      document.getElementById('modules-screen').classList.remove('hidden');
+      renderModules();
+      updateProgress();
+    }
+    
+    function renderModules() {
+      const grid = document.getElementById('modules-grid');
+      grid.innerHTML = modules.map((module, index) => {
+        const isCompleted = gameState.completedModules.includes(module.id);
+        const isLocked = index > 0 && !gameState.completedModules.includes(modules[index - 1].id);
+        
+        return `
+          <div class="card-hover bg-gradient-to-br ${module.color} rounded-2xl p-6 shadow-xl ${isLocked ? 'opacity-50' : ''} ${isCompleted ? 'ring-4 ring-green-400' : ''}">
+            <div class="flex items-start justify-between mb-4">
+              <span class="text-5xl">${module.icon}</span>
+              ${isCompleted ? '<span class="text-3xl">✅</span>' : isLocked ? '<span class="text-3xl">🔒</span>' : ''}
+            </div>
+            <h3 class="font-title text-xl text-white mb-2">${module.title}</h3>
+            <p class="text-white/80 text-sm mb-4">${module.description}</p>
+            <div class="flex gap-2">
+              <button 
+                onclick="showLesson(${module.id})" 
+                class="flex-1 bg-white/20 hover:bg-white/30 text-white font-bold py-2 px-4 rounded-lg transition-colors ${isLocked ? 'pointer-events-none' : ''}"
+                ${isLocked ? 'disabled' : ''}
+              >
+                📖 Lección
+              </button>
+              <button 
+                onclick="startQuiz(${module.id})" 
+                class="flex-1 bg-white/30 hover:bg-white/40 text-white font-bold py-2 px-4 rounded-lg transition-colors ${isLocked ? 'pointer-events-none' : ''}"
+                ${isLocked ? 'disabled' : ''}
+              >
+                🎯 Quiz
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function updateProgress() {
+      const completed = gameState.completedModules.length;
+      const total = modules.length;
+      const percentage = (completed / total) * 100;
+      
+      document.getElementById('progress-bar').style.width = `${percentage}%`;
+      document.getElementById('progress-text').textContent = percentage > 10 ? `${completed}/${total}` : '';
+    }
+    
+    function showLesson(moduleId) {
+      const module = modules.find(m => m.id === moduleId);
+      if (!module) return;
+      
+      gameState.currentModule = moduleId;
+      hideAllScreens();
+      document.getElementById('lesson-screen').classList.remove('hidden');
+      
+      document.getElementById('lesson-content').innerHTML = `
+        <div class="flex items-center gap-4 mb-6">
+          <span class="text-5xl">${module.icon}</span>
+          <div>
+            <h2 class="font-title text-2xl text-amber-400">${module.lesson.title}</h2>
+            <p class="text-cyan-200">Módulo ${moduleId} de ${modules.length}</p>
+          </div>
+        </div>
+        ${module.lesson.content}
+        <div class="mt-8 text-center">
+          <button onclick="startQuiz(${moduleId})" class="bg-gradient-to-r from-amber-500 to-orange-500 text-white font-title font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:opacity-90 transition-opacity">
+            🎯 ¡Hacer el Quiz!
+          </button>
+        </div>
+      `;
+    }
+    
+    function startQuiz(moduleId) {
+      const module = modules.find(m => m.id === moduleId);
+      if (!module) return;
+      
+      gameState.currentModule = moduleId;
+      gameState.currentQuestion = 0;
+      gameState.score = 0;
+      gameState.totalQuestions = module.quiz.length;
+      
+      hideAllScreens();
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      showQuestion();
+    }
+    
+    function showQuestion() {
+      const module = modules.find(m => m.id === gameState.currentModule);
+      const question = module.quiz[gameState.currentQuestion];
+      
+      document.getElementById('quiz-progress').textContent = 
+        `${gameState.currentQuestion + 1}/${gameState.totalQuestions}`;
+      
+      document.getElementById('quiz-content').innerHTML = `
+        <div class="text-center mb-6">
+          <span class="text-6xl block mb-4">${module.icon}</span>
+          <h3 class="font-title text-xl text-amber-400">${module.title}</h3>
+        </div>
+        
+        <div class="bg-white/5 rounded-xl p-5 mb-6">
+          <p class="text-white text-xl text-center">${question.question}</p>
+        </div>
+        
+        <div class="space-y-3" id="options-container">
+          ${question.options.map((option, index) => `
+            <button 
+              onclick="selectAnswer(${index})" 
+              class="option-btn w-full bg-white/10 hover:bg-white/20 text-white text-left p-4 rounded-xl border-2 border-transparent hover:border-cyan-400 transition-all"
+              data-index="${index}"
+            >
+              <span class="inline-block w-8 h-8 bg-white/20 rounded-full text-center leading-8 mr-3 font-bold">
+                ${String.fromCharCode(65 + index)}
+              </span>
+              ${option}
+            </button>
+          `).join('')}
+        </div>
+        
+        <div id="feedback-container" class="hidden mt-6"></div>
+      `;
+    }
+    
+    function selectAnswer(selectedIndex) {
+      const module = modules.find(m => m.id === gameState.currentModule);
+      const question = module.quiz[gameState.currentQuestion];
+      const isCorrect = selectedIndex === question.correct;
+      
+      // Deshabilitar todos los botones
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((btn, index) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-white/20', 'hover:border-cyan-400');
+        
+        if (index === question.correct) {
+          btn.classList.add('correct-answer');
+        } else if (index === selectedIndex && !isCorrect) {
+          btn.classList.add('wrong-answer');
+        }
+      });
+      
+      if (isCorrect) {
+        gameState.score++;
+      }
+      
+      // Mostrar feedback
+      const feedbackContainer = document.getElementById('feedback-container');
+      feedbackContainer.classList.remove('hidden');
+      feedbackContainer.innerHTML = `
+        <div class="bg-${isCorrect ? 'green' : 'red'}-500/20 rounded-xl p-4 border border-${isCorrect ? 'green' : 'red'}-500/30 animate-bounce-in">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-3xl">${isCorrect ? '🎉' : '💡'}</span>
+            <span class="text-xl font-bold ${isCorrect ? 'text-green-400' : 'text-red-400'}">
+              ${isCorrect ? '¡Correcto!' : 'No es correcto'}
+            </span>
+          </div>
+          <p class="text-gray-200">${question.explanation}</p>
+        </div>
+        
+        <button onclick="nextQuestion()" class="mt-4 w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold py-3 rounded-xl hover:opacity-90 transition-opacity">
+          ${gameState.currentQuestion < gameState.totalQuestions - 1 ? 'Siguiente pregunta →' : 'Ver resultados'}
+        </button>
+      `;
+    }
+    
+    function nextQuestion() {
+      gameState.currentQuestion++;
+      
+      if (gameState.currentQuestion >= gameState.totalQuestions) {
+        showResults();
+      } else {
+        showQuestion();
+      }
+    }
+    
+    function showResults() {
+      const percentage = (gameState.score / gameState.totalQuestions) * 100;
+      const passed = percentage >= 60;
+      
+      if (passed && !gameState.completedModules.includes(gameState.currentModule)) {
+        gameState.completedModules.push(gameState.currentModule);
+      }
+      
+      hideAllScreens();
+      document.getElementById('results-screen').classList.remove('hidden');
+      
+      const resultsIcon = document.getElementById('results-icon');
+      const resultsTitle = document.getElementById('results-title');
+      const resultsMessage = document.getElementById('results-message');
+      const resultsScore = document.getElementById('results-score');
+      
+      if (percentage === 100) {
+        resultsIcon.textContent = '🏆';
+        resultsTitle.textContent = '¡PERFECTO!';
+        resultsMessage.textContent = '¡Eres un verdadero maestro de Thales!';
+        createConfetti();
+      } else if (passed) {
+        resultsIcon.textContent = '🌟';
+        resultsTitle.textContent = '¡Muy bien!';
+        resultsMessage.textContent = 'Has superado el módulo. ¡Sigue así!';
+        createConfetti();
+      } else {
+        resultsIcon.textContent = '📚';
+        resultsTitle.textContent = 'Sigue practicando';
+        resultsMessage.textContent = 'Repasa la lección e inténtalo de nuevo';
+      }
+      
+      resultsScore.textContent = `${gameState.score} de ${gameState.totalQuestions} correctas (${Math.round(percentage)}%)`;
+    }
+    
+    function retryQuiz() {
+      startQuiz(gameState.currentModule);
+    }
+    
+    function createConfetti() {
+      const container = document.getElementById('confetti-container');
+      container.innerHTML = '';
+      
+      const colors = ['#fbbf24', '#22d3ee', '#10b981', '#ef4444', '#8b5cf6', '#ec4899'];
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece absolute w-3 h-3 rounded';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-10px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(confetti);
+      }
+      
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 5000);
+    }
+    
+    // Actualizar UI con configuración
+    function updateUI() {
+      const titleEl = document.getElementById('main-title');
+      const welcomeEl = document.getElementById('welcome-text');
+      
+      if (titleEl) {
+        titleEl.textContent = config.game_title || defaultConfig.game_title;
+      }
+      if (welcomeEl) {
+        welcomeEl.textContent = config.welcome_message || defaultConfig.welcome_message;
+      }
+    }
+    
+    // Inicializar SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ["game_title", cfg.game_title || defaultConfig.game_title],
+          ["welcome_message", cfg.welcome_message || defaultConfig.welcome_message]
+        ])
+      });
+    }
+    
+    // Inicializar UI
+    updateUI();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c7ade4d418f4ffb',t:'MTc3MDA0NzY3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
